@@ -14,8 +14,6 @@ export const contact = {
 export const identity = {
   fullName: 'Joël Brice Voumo Tiogo',
   name: 'Joël Tiogo',
-  role: 'Business Development Manager',
-  employer: 'AVL Analytical Technologies',
   // His own tagline (Dec 2024 home page) — used only in the engineer block.
   tagline: 'Engineer by trade. MBA by choice.',
 };
@@ -115,7 +113,7 @@ export const industries = [
   },
   {
     title: 'Energy & electrification',
-    body: 'Electrical engineering roots in power and solar; battery-ecosystem compliance today.',
+    body: 'Electrical engineering roots in power and solar; transparency and compliance in the battery ecosystem.',
   },
   {
     title: 'Robotics & 4IR',
