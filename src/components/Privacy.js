@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import usePageTitle from '../usePageTitle';
 import { t, Section, Inner, Eyebrow, H1 } from '../theme';
 import { legal } from '../data/legal';
+import { analyticsEnabled } from '../data/analytics';
 
 const Column = styled(Inner)`
   max-width: 720px;
@@ -95,9 +96,10 @@ const Privacy = () => {
 
           <h3>In short</h3>
           <p>
-            This website uses no cookies, analytics, tracking or advertising. Fonts and images are
-            served from this website itself, so visiting it sends no data to third parties such as
-            Google.
+            This website uses no cookies, tracking or advertising
+            {analyticsEnabled ? ', and only anonymous, cookie-free visitor statistics' : ' and no analytics'}.
+            Fonts and images are served from this website itself, so visiting it sends no data to
+            third parties such as Google.
           </p>
 
           <h3>Hosting</h3>
@@ -113,6 +115,24 @@ const Privacy = () => {
             addendum, which includes the EU standard contractual clauses for transfers to the USA
             (Art. 46(2)(c) GDPR).
           </p>
+
+          {analyticsEnabled && (
+            <>
+              <h3>Visitor statistics</h3>
+              <p>
+                To understand how this website is used, I use Plausible Analytics, provided by
+                Plausible Insights OÜ (Estonia), with data hosted in the EU. Plausible sets no
+                cookies and stores no IP addresses or other identifiers. It records only aggregated
+                data such as pages viewed, the referring website, country, region and city, browser
+                and device type. Visitors cannot be identified and no profiles are created.
+              </p>
+              <p>
+                Legal basis: Art. 6(1)(f) GDPR, my legitimate interest in understanding the reach
+                of this website. Plausible processes this data on my behalf under a data processing
+                agreement.
+              </p>
+            </>
+          )}
 
           <h3>Contact by email</h3>
           <p>

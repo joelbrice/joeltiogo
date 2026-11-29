@@ -57,3 +57,11 @@ test('privacy page explains hosting and visitor rights', async () => {
   expect(screen.getByText(/right to lodge a complaint/)).toBeInTheDocument();
   window.history.pushState({}, '', '/');
 });
+
+test('with analytics switched off, /stats is a normal "page not found" and no script loads', async () => {
+  window.history.pushState({}, '', '/stats');
+  render(<App />);
+  expect(await screen.findByRole('heading', { level: 1, name: /page not found/i })).toBeInTheDocument();
+  expect(document.querySelector('script[data-domain]')).toBeNull();
+  window.history.pushState({}, '', '/');
+});
