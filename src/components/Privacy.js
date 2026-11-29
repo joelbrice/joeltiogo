@@ -3,7 +3,6 @@ import styled from 'styled-components';
 import usePageTitle from '../usePageTitle';
 import { t, Section, Inner, Eyebrow, H1 } from '../theme';
 import { legal } from '../data/legal';
-import { analyticsEnabled } from '../data/analytics';
 
 const Column = styled(Inner)`
   max-width: 720px;
@@ -96,10 +95,9 @@ const Privacy = () => {
 
           <h3>In short</h3>
           <p>
-            This website uses no cookies, tracking or advertising
-            {analyticsEnabled ? ', and only anonymous, cookie-free visitor statistics' : ' and no analytics'}.
-            Fonts and images are served from this website itself, so visiting it sends no data to
-            third parties such as Google.
+            This website uses no cookies, advertising or third-party tracking. It keeps only
+            anonymous visitor statistics of its own (see below). Fonts and images are served from
+            this website itself, so visiting it sends no data to third parties such as Google.
           </p>
 
           <h3>Hosting</h3>
@@ -116,23 +114,21 @@ const Privacy = () => {
             (Art. 46(2)(c) GDPR).
           </p>
 
-          {analyticsEnabled && (
-            <>
-              <h3>Visitor statistics</h3>
-              <p>
-                To understand how this website is used, I use Plausible Analytics, provided by
-                Plausible Insights OÜ (Estonia), with data hosted in the EU. Plausible sets no
-                cookies and stores no IP addresses or other identifiers. It records only aggregated
-                data such as pages viewed, the referring website, country, region and city, browser
-                and device type. Visitors cannot be identified and no profiles are created.
-              </p>
-              <p>
-                Legal basis: Art. 6(1)(f) GDPR, my legitimate interest in understanding the reach
-                of this website. Plausible processes this data on my behalf under a data processing
-                agreement.
-              </p>
-            </>
-          )}
+          <h3>Visitor statistics</h3>
+          <p>
+            To understand how this website is used, it keeps simple visitor statistics of its own,
+            running on Netlify (see Hosting). When you open a page, your browser sends the page’s
+            address and, when you arrive, the website you came from. Netlify derives your
+            approximate location (country and city) from your IP address. Only daily totals are
+            stored: pages viewed, referring websites, countries, cities, device types and browsers.
+            IP addresses, cookies and other identifiers are not stored, so visitors cannot be
+            identified. If your browser sends a “Do Not Track” or “Global Privacy Control” signal,
+            nothing is recorded.
+          </p>
+          <p>
+            Legal basis: Art. 6(1)(f) GDPR, my legitimate interest in understanding the reach of
+            this website.
+          </p>
 
           <h3>Contact by email</h3>
           <p>

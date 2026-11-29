@@ -6,7 +6,7 @@ import Footer from './components/Footer';
 import Expertise from './components/expertise';
 import Insights from './components/Insights';
 import { t } from './theme';
-import { analytics, analyticsEnabled } from './data/analytics';
+import { trackPageview } from './tracking';
 
 // Lazy load components for better performance
 const About = React.lazy(() => import('./components/About'));
@@ -41,28 +41,16 @@ const LoadingFallback = () => (
 );
 
 // Start each new page at the top.
-// Loads the Plausible script once, only when analytics is switched on.
-const useAnalytics = () => {
-  useEffect(() => {
-    if (!analyticsEnabled || document.querySelector('script[data-domain]')) return;
-    const s = document.createElement('script');
-    s.defer = true;
-    s.dataset.domain = analytics.domain;
-    s.src = analytics.scriptSrc;
-    document.head.appendChild(s);
-  }, []);
-};
-
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    trackPageview(pathname);
   }, [pathname]);
   return null;
 };
 
 function App() {
-  useAnalytics();
   return (
     <BrowserRouter>
       <ScrollToTop />

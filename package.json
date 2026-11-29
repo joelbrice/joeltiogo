@@ -13,6 +13,7 @@
     "@heroicons/react": "^1.0.6",
     "@mui/icons-material": "^5.10.2",
     "@mui/material": "^5.8.1",
+    "@netlify/blobs": "^10.7.13",
     "@react-spring/three": "^9.4.4",
     "@react-three/drei": "^9.121.1",
     "@react-three/fiber": "^8.17.12",
@@ -36,6 +37,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:functions": "node --test netlify/tests/stats.test.mjs",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
