@@ -1,3 +1,3 @@
 # joeltiogo
 
-A personal portfolio website built with reactjs
+A personal website where I share my background and passion.
