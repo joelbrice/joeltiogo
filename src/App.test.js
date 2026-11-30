@@ -55,5 +55,46 @@ test('privacy page explains hosting and visitor rights', async () => {
   expect(await screen.findByRole('heading', { level: 1, name: 'Privacy' })).toBeInTheDocument();
   expect(screen.getByText(/hosted by Netlify/)).toBeInTheDocument();
   expect(screen.getByText(/right to lodge a complaint/)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Visitor statistics' })).toBeInTheDocument();
+  window.history.pushState({}, '', '/');
+});
+
+const SAMPLE = {
+  visits: 12,
+  pageviews: 30,
+  series: [
+    { date: '2026-11-28', visits: 5, pageviews: 11 },
+    { date: '2026-11-29', visits: 7, pageviews: 19 },
+  ],
+  pages: [{ name: '/', count: 12 }],
+  sources: [{ name: 'linkedin.com', count: 6 }],
+  countries: [{ name: 'Germany', count: 8 }],
+  cities: [{ name: 'Frankfurt, Germany', count: 4 }],
+  devices: [{ name: 'Mobile', count: 7 }],
+  browsers: [{ name: 'Chrome', count: 9 }],
+};
+
+test('/stats asks for the code and shows the statistics after a correct code', async () => {
+  global.fetch = jest.fn().mockResolvedValue({ ok: true, status: 200, json: async () => SAMPLE });
+  window.history.pushState({}, '', '/stats');
+  render(<App />);
+  fireEvent.change(await screen.findByLabelText('Code'), { target: { value: 'correct-horse-42' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Show statistics' }));
+  expect(await screen.findByText('linkedin.com')).toBeInTheDocument();
+  expect(screen.getByText('Frankfurt, Germany')).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: /29 Nov: 7 visits, 19 page views/ })).toBeInTheDocument();
+  const [url, init] = global.fetch.mock.calls[0];
+  expect(url).toBe('/.netlify/functions/stats');
+  expect(JSON.parse(init.body)).toEqual({ pin: 'correct-horse-42', days: 30 });
+  window.history.pushState({}, '', '/');
+});
+
+test('/stats shows a clear message for a wrong code', async () => {
+  global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 401, json: async () => ({}) });
+  window.history.pushState({}, '', '/stats');
+  render(<App />);
+  fireEvent.change(await screen.findByLabelText('Code'), { target: { value: 'wrong' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Show statistics' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent('That code is not correct.');
   window.history.pushState({}, '', '/');
 });

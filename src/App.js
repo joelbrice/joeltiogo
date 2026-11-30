@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import Expertise from './components/expertise';
 import Insights from './components/Insights';
 import { t } from './theme';
+import { trackPageview } from './tracking';
 
 // Lazy load components for better performance
 const About = React.lazy(() => import('./components/About'));
@@ -13,6 +14,7 @@ const Home = React.lazy(() => import('./components/Home'));
 const NotFound = React.lazy(() => import('./components/NotFound'));
 const Article = React.lazy(() => import('./components/Article'));
 const Privacy = React.lazy(() => import('./components/Privacy'));
+const Stats = React.lazy(() => import('./components/Stats'));
 
 const AppContainer = styled.div`
   min-height: 100vh;
@@ -43,6 +45,7 @@ const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    trackPageview(pathname);
   }, [pathname]);
   return null;
 };
@@ -65,6 +68,7 @@ function App() {
               <Route path="/insights" element={<Insights />} />
               <Route path="/insights/:slug" element={<Article />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/stats" element={<Stats />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

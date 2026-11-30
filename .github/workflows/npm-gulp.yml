@@ -34,3 +34,6 @@ jobs:
       run: npm test -- --watchAll=false
       env:
         CI: true
+
+    - name: Test server functions
+      run: npm run test:functions

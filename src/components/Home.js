@@ -360,8 +360,8 @@ const HomePage = () => {
             Took it to market.
           </Statement>
           <Lead>
-            MBA, engineer and former founder — today {identity.role} at {identity.employer},
-            turning innovation into commercial growth.
+            MBA, engineer and former founder — turning innovation into commercial growth across
+            industries and markets.
           </Lead>
           <ButtonRow>
             <ExternalButton $dark href={`mailto:${contact.email}`}>

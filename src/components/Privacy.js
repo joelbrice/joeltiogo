@@ -95,9 +95,9 @@ const Privacy = () => {
 
           <h3>In short</h3>
           <p>
-            This website uses no cookies, analytics, tracking or advertising. Fonts and images are
-            served from this website itself, so visiting it sends no data to third parties such as
-            Google.
+            This website uses no cookies, advertising or third-party tracking. It keeps only
+            anonymous visitor statistics of its own (see below). Fonts and images are served from
+            this website itself, so visiting it sends no data to third parties such as Google.
           </p>
 
           <h3>Hosting</h3>
@@ -112,6 +112,22 @@ const Privacy = () => {
             reliable website. Netlify processes this data on my behalf under its data processing
             addendum, which includes the EU standard contractual clauses for transfers to the USA
             (Art. 46(2)(c) GDPR).
+          </p>
+
+          <h3>Visitor statistics</h3>
+          <p>
+            To understand how this website is used, it keeps simple visitor statistics of its own,
+            running on Netlify (see Hosting). When you open a page, your browser sends the page’s
+            address and, when you arrive, the website you came from. Netlify derives your
+            approximate location (country and city) from your IP address. Only daily totals are
+            stored: pages viewed, referring websites, countries, cities, device types and browsers.
+            IP addresses, cookies and other identifiers are not stored, so visitors cannot be
+            identified. If your browser sends a “Do Not Track” or “Global Privacy Control” signal,
+            nothing is recorded.
+          </p>
+          <p>
+            Legal basis: Art. 6(1)(f) GDPR, my legitimate interest in understanding the reach of
+            this website.
           </p>
 
           <h3>Contact by email</h3>
