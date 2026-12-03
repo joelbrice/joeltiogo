@@ -14,7 +14,7 @@ const Bar = styled.header`
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.92);
+  background: ${({ $solid }) => ($solid ? '#fff' : 'rgba(255, 255, 255, 0.92)')};
   backdrop-filter: saturate(180%) blur(10px);
   -webkit-backdrop-filter: saturate(180%) blur(10px);
   border-bottom: 1px solid ${t.line};
@@ -158,6 +158,8 @@ const Mobile = styled.div`
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 999;
+  overflow-y: auto;
   background: #fff;
   padding: 1.5rem 1rem 2rem;
   display: flex;
@@ -220,33 +222,37 @@ const Nav = () => {
     </>
   );
 
+  // The menu panel sits outside the header: the header's frosted-glass
+  // effect would otherwise trap the fixed panel inside its thin strip.
   return (
-    <Bar>
-      <Wrap aria-label="Main">
-        <Logo to="/" aria-label="Joël Tiogo — home">
-          Joël Tiogo
-        </Logo>
+    <>
+      <Bar $solid={open}>
+        <Wrap aria-label="Main">
+          <Logo to="/" aria-label="Joël Tiogo — home">
+            Joël Tiogo
+          </Logo>
 
-        <Desktop>{links}</Desktop>
+          <Desktop>{links}</Desktop>
 
-        <Burger
-          type="button"
-          $open={open}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span />
-          <span />
-          <span />
-        </Burger>
-      </Wrap>
+          <Burger
+            type="button"
+            $open={open}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span />
+            <span />
+            <span />
+          </Burger>
+        </Wrap>
+      </Bar>
 
       <Mobile id="mobile-menu" $open={open} aria-hidden={!open}>
         {links}
       </Mobile>
-    </Bar>
+    </>
   );
 };
 
