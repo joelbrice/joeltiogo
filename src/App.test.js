@@ -12,6 +12,9 @@ test('mobile menu opens and shows the contact link', () => {
     'href',
     'mailto:tiogojoel@gmail.com'
   );
+  // The panel must not sit inside the frosted header, or mobile browsers
+  // squeeze it into the header strip and the menu looks transparent.
+  expect(screen.getByRole('banner')).not.toContainElement(document.getElementById('mobile-menu'));
 });
 
 test('home page introduces Joël', async () => {
